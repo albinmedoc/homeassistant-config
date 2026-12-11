@@ -65,7 +65,7 @@
   alias: NSPanel Entré
   description: Konfiguration för NSPanel vid entrén
   use_blueprint:
-    path: Blackymas/nspanel_blueprint.yaml
+    path: edwardtfn/nspanel_easy_blueprint.yaml
     input:
       nspanel_name: a4fab9dadf4f2179b4f024d3d3d0fdf9
       language: sv

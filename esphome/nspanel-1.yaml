@@ -1,37 +1,44 @@
 ---
-# https://github.com/Blackymas/NSPanel_HA_Blueprint
-#
+# https://github.com/edwardtfn/NSPanel-Easy
 
 substitutions:
-  # Settings - Editable values
+  # Grundinställningar
   device_name: "nspanel-1"
   friendly_name: "NSPanel 1"
+
   wifi_ssid: !secret wifi_ssid
   wifi_password: !secret wifi_password
-  nextion_update_url: "http://homeassistant.local:8123/local/nspanel/nspanel_eu.tft"
 
-# Customization area
+  # Behövs för den första OTA-migreringen från Blackymas
+  ota_password: ${wifi_password}
+
+  # Språk väljs numera i ESPHome-konfigurationen
+  language: sv
+
+  # Bluetooth Proxy
+  #bluetooth_proxy_active_scan: "true"
+
+# Egna anpassningar
 ##### My customization - Start #####
 
-# BLE Proxy
-esp32_ble_tracker:
-bluetooth_proxy:
-
-# Enable API
+# Krypterad kommunikation mellan ESPHome och Home Assistant
 api:
   encryption:
     key: !secret nspanel_1_encryption_key
+
 ##### My customization - End #####
 
-# Core and optional configurations
+# NSPanel Easy
 packages:
   remote_package:
-    url: https://github.com/Blackymas/NSPanel_HA_Blueprint
-    ref: v2026011
+    url: https://github.com/edwardtfn/NSPanel-Easy
+    ref: latest
     refresh: 300s
     files:
-      - nspanel_esphome.yaml # Basic package
-      # Optional advanced and add-on configurations
+      - nspanel_esphome.yaml
+      - esphome/nspanel_esphome_addon_bluetooth_proxy.yaml
+
+      # Valfria tillägg:
       # - esphome/nspanel_esphome_addon_climate_cool.yaml
       # - esphome/nspanel_esphome_addon_climate_heat.yaml
       # - esphome/nspanel_esphome_addon_climate_dual.yaml
